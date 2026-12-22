@@ -27,6 +27,8 @@ if ($entry -ne "`"$exe`" --background") { throw "Start-with-Windows entry is wro
 if (-not (Test-Path (Join-Path $dir 'PresentMon.exe'))) { throw "PresentMon.exe (frame rates) was not installed." }
 & schtasks.exe /Query /TN '\Noctera\Noctera' | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "The task that opens Noctera with administrator rights was not registered." }
+# Its graphics parts must sit beside it. Unpacked to Temp, a clean up could delete them and the window would no longer open.
+if (-not (Test-Path (Join-Path $dir 'wpfgfx_cor3.dll'))) { throw "wpfgfx_cor3.dll was not installed beside Noctera.exe." }
 Write-Host "Installed, with PresentMon, Start menu shortcut, start-with-Windows entry and the administrator task."
 
 # A quiet install opens Noctera afterwards; give it a moment, then make sure a second launch does not start a second copy.
@@ -43,6 +45,7 @@ if ($LASTEXITCODE -ne 0) { throw "The administrator task did not start." }
 Start-Sleep -Seconds 4
 $count = @(Get-Process Noctera -ErrorAction SilentlyContinue).Count
 if ($count -ne 1) { throw "After the task: expected one running Noctera, found $count." }
+if (Test-Path (Join-Path $env:TEMP '.net\Noctera')) { throw "Noctera unpacked files into Temp, where a clean up can delete them." }
 Write-Host "Opened after install; a second launch, and one through the task, handed over to the first."
 
 $q = Start-Process $exe -ArgumentList '--quit' -PassThru
@@ -57,6 +60,7 @@ if (-not $p.WaitForExit(180000)) { throw "Uninstall did not finish within 3 minu
 if (-not (Wait-Gone 25)) { throw "Uninstall left Noctera running." }
 for ($i = 0; $i -lt 20 -and (Test-Path $exe); $i++) { Start-Sleep -Milliseconds 500 }   # the uninstaller finishes in the background
 if (Test-Path $exe) { throw "Uninstall left Noctera.exe behind." }
+if (Test-Path (Join-Path $dir 'wpfgfx_cor3.dll')) { throw "Uninstall left wpfgfx_cor3.dll behind." }
 if (Test-Path (Join-Path $dir 'PresentMon.exe')) { throw "Uninstall left PresentMon.exe behind." }
 if ((Get-ItemProperty $run -Name Noctera -ErrorAction SilentlyContinue)) { throw "Uninstall left the start-with-Windows entry." }
 & schtasks.exe /Query /TN '\Noctera\Noctera' 2>$null | Out-Null

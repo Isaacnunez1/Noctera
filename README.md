@@ -70,7 +70,7 @@ Download **Noctera-Setup-0.1.N.exe** from the [latest release](../../releases/la
 
 The installer is not code-signed yet, so Windows SmartScreen shows "Windows protected your PC" the first time: choose **More info › Run anyway**. Signing needs a code-signing certificate.
 
-Prefer no installer? `Noctera.exe` in the **Noctera-win-x64** artifact of any [build](../../actions/workflows/build.yml) runs on its own. Every push to the main branch builds, tests and publishes a release.
+Prefer no installer? Unzip the **Noctera-win-x64** artifact of any [build](../../actions/workflows/build.yml) and run `Noctera.exe` from that folder (it needs the DLLs beside it). Every push to the main branch builds, tests and publishes a release.
 
 ```bash
 Noctera.exe --demo

@@ -66,7 +66,7 @@ public sealed class FileCleaner(IReadOnlyList<CleanupCategory> categories, Func<
                         skipped++; // in use or protected: leave it
                     }
                 }
-                RemoveEmptyFolders(new DirectoryInfo(folder), isRoot: true);
+                RemoveEmptyFolders(new DirectoryInfo(folder), isRoot: true, category);
             }
         }
         return new CleanupResult(freed, removed, skipped, cleaned);
@@ -112,10 +112,13 @@ public sealed class FileCleaner(IReadOnlyList<CleanupCategory> categories, Func<
         var cutoff = _now() - category.MinimumAge;
         var pending = new Stack<DirectoryInfo>();
         pending.Push(new DirectoryInfo(folder));
+        var first = true;
         while (pending.Count > 0)
         {
             ct.ThrowIfCancellationRequested();
             var dir = pending.Pop();
+            var atRoot = first;
+            first = false;
             FileSystemInfo[] entries;
             try { entries = dir.GetFileSystemInfos(); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { continue; }
@@ -123,18 +126,21 @@ public sealed class FileCleaner(IReadOnlyList<CleanupCategory> categories, Func<
             foreach (var entry in entries)
             {
                 if (IsLink(entry)) continue;
-                if (entry is DirectoryInfo sub) pending.Push(sub);
+                if (entry is DirectoryInfo sub)
+                {
+                    if (!(atRoot && category.Keeps(sub.Name))) pending.Push(sub);
+                }
                 else if (entry is FileInfo file && file.LastWriteTimeUtc <= cutoff) yield return file;
             }
         }
     }
 
-    private static void RemoveEmptyFolders(DirectoryInfo dir, bool isRoot)
+    private static void RemoveEmptyFolders(DirectoryInfo dir, bool isRoot, CleanupCategory category)
     {
         try
         {
             foreach (var sub in dir.EnumerateDirectories())
-                if (!IsLink(sub)) RemoveEmptyFolders(sub, isRoot: false);
+                if (!IsLink(sub) && !(isRoot && category.Keeps(sub.Name))) RemoveEmptyFolders(sub, isRoot: false, category);
             if (!isRoot && !dir.EnumerateFileSystemInfos().Any()) dir.Delete();
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

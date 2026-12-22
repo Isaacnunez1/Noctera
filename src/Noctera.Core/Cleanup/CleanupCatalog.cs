@@ -28,6 +28,7 @@ public static class CleanupCatalog
                 Description = "Files apps left in the Windows temporary folder. Only files older than a day, so nothing in use right now.",
                 MinimumAge = TimeSpan.FromDays(1),
                 Roots = [temp],
+                Keep = [".net", "_MEI*"], // where .NET and Python apps unpack the parts they run from
             },
             new CleanupCategory
             {

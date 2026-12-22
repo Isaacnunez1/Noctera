@@ -53,6 +53,24 @@ public class CleanupTests : IDisposable
     }
 
     [Fact]
+    public async Task Parts_that_running_apps_unpacked_into_Temp_stay()
+    {
+        var dll = Make("Temp/.net/Noctera/abc/wpfgfx_cor3.dll", 100);
+        var python = Make("Temp/_MEI1234/python312.dll", 100);
+        var deeper = Make("Temp/some app/.net/old.tmp", 10); // only the folder at the top of Temp is special
+        var old = Make("Temp/old.tmp", 10);
+        var temp = CleanupCatalog.ForWindows(Path.Combine(_root, "Local"), Path.Combine(_root, "Roaming"), Path.Combine(_root, "Temp"));
+
+        var cleaner = new FileCleaner(temp, () => Now);
+        Assert.Equal(20, (await cleaner.EstimateAsync()).Single(e => e.Category.Id == "temp").Bytes);
+        await cleaner.CleanAsync(["temp"]);
+        Assert.True(File.Exists(dll));
+        Assert.True(File.Exists(python));
+        Assert.False(File.Exists(deeper));
+        Assert.False(File.Exists(old));
+    }
+
+    [Fact]
     public async Task Unticked_categories_are_left_alone()
     {
         var a = Make("one/a.tmp", 10);

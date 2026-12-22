@@ -21,6 +21,15 @@ public sealed record CleanupCategory
     /// e.g. Chrome\User Data\*\Cache for every Chrome profile.
     /// </summary>
     public required IReadOnlyList<string> Roots { get; init; }
+    /// <summary>
+    /// Folders directly inside a root that stay, however old. A trailing "*" matches any ending.
+    /// For the parts running apps unpack into Temp: an app that finds them gone can't open its window.
+    /// </summary>
+    public IReadOnlyList<string> Keep { get; init; } = [];
+
+    public bool Keeps(string folderName) => Keep.Any(k => k.EndsWith('*')
+        ? folderName.StartsWith(k[..^1], StringComparison.OrdinalIgnoreCase)
+        : folderName.Equals(k, StringComparison.OrdinalIgnoreCase));
 }
 
 public sealed record CleanupEstimate(CleanupCategory Category, IReadOnlyList<string> Folders, long Bytes, int Files);

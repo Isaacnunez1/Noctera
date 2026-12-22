@@ -30,6 +30,8 @@ public partial class App : Application
     {
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandled;
+        // The tray icon is Windows Forms: without this, an error after clicking it shows a raw "Microsoft .NET" box.
+        System.Windows.Forms.Application.ThreadException += (_, t) => Report(t.Exception);
         var args = Elevation.Args(e.Args);
 
         // The installer and uninstaller, as administrator: the task that opens Noctera with administrator rights.
@@ -456,9 +458,12 @@ public partial class App : Application
 
     private static void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        MessageBox.Show(
-            Translator.T("Something went wrong, and Noctera stopped what it was doing. Nothing was changed without a restore point.") + "\n\n" + e.Exception.Message,
-            "Afina", MessageBoxButton.OK, MessageBoxImage.Warning);
+        Report(e.Exception);
         e.Handled = true;
     }
+
+    private static void Report(Exception e) =>
+        MessageBox.Show(
+            Translator.T("Something went wrong, and Noctera stopped what it was doing. Nothing was changed without a restore point.") + "\n\n" + e.Message,
+            "Afina", MessageBoxButton.OK, MessageBoxImage.Warning);
 }

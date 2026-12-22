@@ -56,6 +56,9 @@ Name: "startup"; Description: "Start Noctera with Windows, in the tray (keeps wo
 
 [Files]
 Source: "{#SourceDir}\Noctera.exe"; DestDir: "{app}"; Flags: ignoreversion
+; Windows' graphics parts, beside the app. Never packed inside Noctera.exe: those get unpacked to Temp, where any
+; clean up can delete them while Noctera waits in the tray, and then its window can't open.
+Source: "{#SourceDir}\*.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\OFL-*.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 ; Intel PresentMon, for frame-rate measurement in Game reports (runs only once that's turned on).
 Source: "{#SourceDir}\PresentMon.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
