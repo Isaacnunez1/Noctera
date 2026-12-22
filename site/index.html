@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noctera · Afina and QoreBit</title>
-<meta name="description" content="Noctera makes calm, honest Windows apps. Afina tunes your PC for games and creative work, with a restore point before every change. QoreBit gives you a team of AIs from Claude, ChatGPT, Gemini, Grok and Meta's Muse, with a manager who hands out the work.">
-<meta property="og:title" content="Noctera · Fine tools: Afina and QoreBit">
-<meta property="og:description" content="Afina refines your PC. QoreBit gives you a team of AIs. Both free, both by Noctera.">
+<title>Noctera · Afina, QoreBit and Dilo</title>
+<meta name="description" content="Noctera makes calm, honest Windows apps. Afina tunes your PC for games and creative work, with a restore point before every change. QoreBit gives you a team of AIs from Claude, ChatGPT, Gemini, Grok and Meta's Muse, with a manager who hands out the work. Dilo types what you say, in any app.">
+<meta property="og:title" content="Noctera · Fine tools: Afina, QoreBit and Dilo">
+<meta property="og:description" content="Afina refines your PC. QoreBit gives you a team of AIs. Dilo types what you say. All free, all by Noctera.">
 <meta property="og:image" content="https://noctera.net/assets/og.jpg">
 <meta property="og:url" content="https://noctera.net/">
 <link rel="canonical" href="https://noctera.net/">
@@ -226,7 +226,7 @@ footer nav { display: flex; gap: 28px; }
 footer a:hover { color: var(--gold-light); }
 
 /* The collection: one card per app, side by side */
-.collection { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 84px; text-align: left; }
+.collection { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 84px; text-align: left; }
 .app-card {
   position: relative; display: flex; flex-direction: column; padding: 14px 14px 40px;
   border: 1px solid var(--hair-strong); border-radius: 3px;
@@ -249,6 +249,19 @@ footer a:hover { color: var(--gold-light); }
 .app-card p.d { font-size: 15.5px; margin-bottom: 30px; }
 .app-card .cta { justify-content: flex-start; margin-top: auto; }
 .app-card .eyebrow { display: block; margin-bottom: 14px; }
+@media (min-width: 1101px) {
+  .app-card .body { padding: 28px 16px 0; }
+  .app-card .eyebrow { min-height: 3.2em; line-height: 1.6; }
+  .app-card .app-name { font-size: 46px; }
+  .app-card .tagline { font-size: 23px; }
+  .app-card .cta { flex-direction: column; gap: 12px; }
+  .app-card .cta .btn { width: 100%; justify-content: center; }
+}
+.pills { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 28px; text-align: center; }
+.pill .pic { height: 120px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.pill .pic img { height: 78px; width: auto; max-width: 100%; object-fit: contain; }
+.pill h3 { margin: 0 0 8px; }
+.pill p { margin: 0; font-size: 15px; }
 
 /* Each app's own chapter */
 .chapter { padding: 170px 0 0; text-align: center; position: relative; }
@@ -286,7 +299,9 @@ footer a:hover { color: var(--gold-light); }
 .rise.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; transition: none; } .card-img { transform: none; } html { scroll-behavior: auto; } }
 
+@media (max-width: 1100px) { .collection { grid-template-columns: 1fr; } }
 @media (max-width: 960px) {
+  .pills { grid-template-columns: 1fr; }
   .links a.l { display: none; }
   .principles .wrap { grid-template-columns: 1fr 1fr; }
   .principle:nth-child(3) { border-left: 0; }
@@ -337,6 +352,7 @@ footer a:hover { color: var(--gold-light); }
     <nav class="links">
       <a class="l" href="#afina">Afina</a>
       <a class="l" href="#qorebit">QoreBit</a>
+      <a class="l" href="#dilo">Dilo</a>
       <a class="l" href="#faq" data-i="nav.faq">Questions</a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -351,7 +367,7 @@ footer a:hover { color: var(--gold-light); }
   <section class="hero wrap" id="apps">
     <span class="eyebrow rise" data-i="hero.eyebrow">Noctera · Fine tools for Windows 10 &amp; 11</span>
     <h1 class="rise"><span data-i="hero.title1">Fine tools,</span><br><em>by Noctera.</em></h1>
-    <p class="lead rise" data-i="hero.lead">Noctera makes calm, honest apps for people who create and play. Afina tunes your PC for your games and your work. QoreBit gives you a whole team of AIs, with a manager who hands out the work. Both are made with the same care: plain words, nothing behind your back, and always a way back.</p>
+    <p class="lead rise" data-i="hero.lead">Noctera makes calm, honest apps for people who create and play. Afina tunes your PC for your games and your work. QoreBit gives you a whole team of AIs, with a manager who hands out the work. Dilo types what you say, wherever you're writing. All made with the same care: plain words, nothing behind your back, and always a way back.</p>
 
     <div class="collection">
       <article class="app-card rise">
@@ -382,6 +398,20 @@ footer a:hover { color: var(--gold-light); }
           </div>
         </div>
       </article>
+      <article class="app-card rise">
+        <a class="shot" href="#dilo"><img src="assets/dilo/hero.webp" width="1440" height="900" alt="Dilo: the pill shows your words as you say them, above Dilo's window." data-alt="alt.dilo"></a>
+        <div class="body">
+          <div class="top"><span class="num">iii.</span><img src="assets/dilo/mark.png" alt="" width="40" height="40"></div>
+          <span class="eyebrow" data-i="d.kind">Dictation · In every app</span>
+          <h2 class="app-name">Dilo<span class="by">by Noctera</span></h2>
+          <p class="tagline"><span data-i="d.tag">Say it, and it's written.</span></p>
+          <p class="d" data-i="d.short">Hold two keys, talk, let go. Your words are typed wherever you're writing, with the misheard ones put right. Your voice never leaves your PC.</p>
+          <div class="cta">
+            <a class="btn btn-gold" href="download/Dilo-Setup.exe" data-ddownload download><svg><use href="#win"/></svg><span data-i="d.get">Download Dilo</span></a>
+            <a class="btn btn-line" href="#dilo" data-i="d.more">Discover Dilo</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -393,7 +423,7 @@ footer a:hover { color: var(--gold-light); }
       </div>
       <div class="principle rise">
         <svg viewBox="0 0 24 24" fill="none" stroke="#C8B48A" stroke-width="1.3"><path d="M12,3 L4,6 L4,12 C4,17 7.5,20 12,21 C16.5,20 20,17 20,12 L20,6 Z M9,12 L11,14 L15,10"/></svg>
-        <div><b data-i="p1.t">Always a way back</b><span data-i="p1.d">Afina saves a restore point first. QoreBit can undo every file.</span></div>
+        <div><b data-i="p1.t">Always a way back</b><span data-i="p1.d">Afina saves a restore point first. QoreBit can undo every file. Dilo takes back what it typed.</span></div>
       </div>
       <div class="principle rise">
         <svg viewBox="0 0 24 24" fill="none" stroke="#C8B48A" stroke-width="1.3"><path d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.4L12 15.5l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg>
@@ -401,7 +431,7 @@ footer a:hover { color: var(--gold-light); }
       </div>
       <div class="principle rise">
         <svg viewBox="0 0 24 24" fill="none" stroke="#C8B48A" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.3 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.3-3.6-8.5s1-5.9 3.6-8.5z"/></svg>
-        <div><b data-i="p4.t">Free, and always current</b><span data-i="p4.d">Every app updates itself.</span></div>
+        <div><b data-i="p4.t">Free, and always current</b><span data-i="p4.d">New versions arrive inside each app.</span></div>
       </div>
     </div>
   </div>
@@ -663,6 +693,84 @@ footer a:hover { color: var(--gold-light); }
     </div>
   </section>
 
+  <!-- III. Dilo -->
+  <section class="chapter wrap" id="dilo">
+    <span class="roman rise">III.</span>
+    <img class="mark rise" src="assets/dilo/mark.png" alt="" width="64" height="64">
+    <span class="eyebrow rise" data-i="d.eyebrow">Dictation · In every app · Windows 10 &amp; 11</span>
+    <h2 class="app rise" style="margin-top:26px">Dilo<span class="by">by Noctera</span></h2>
+    <p class="tagline rise"><span data-i="d.tag">Say it, and it's written.</span></p>
+    <p class="lead rise" data-i="d.lead">Hold Ctrl + Win, talk, and let go. Dilo types your words wherever you're writing, with the commas and capitals in place. Its name is Spanish for "say it", and that's all there is to learn.</p>
+    <div class="cta rise">
+      <a class="btn btn-gold" href="download/Dilo-Setup.exe" data-ddownload download><svg><use href="#win"/></svg><span data-i="d.get">Download Dilo</span></a>
+      <a class="btn btn-line" href="#dfeatures" data-i="cta.see">See what it does</a>
+    </div>
+    <p class="meta rise"><span data-i="meta.free">Free</span> · <span id="dver">Latest version</span><span id="dsize"></span> · <span data-i="d.lang">understands English, for now</span></p>
+    <div class="frame hero-shot rise">
+      <img src="assets/dilo/hero.webp" width="1440" height="900" loading="lazy" alt="Dilo: the pill shows your words as you say them, above Dilo's window." data-alt="alt.dilo">
+    </div>
+  </section>
+
+  <section class="block wrap" id="dpills">
+    <div class="pills rise">
+      <div class="pill"><div class="pic"><img src="assets/dilo/pill-live.png" width="748" height="117" loading="lazy" alt=""></div><h3 data-i="dp1.t">Talk</h3><p data-i="dp1.d">Your words appear as you say them.</p></div>
+      <div class="pill"><div class="pic"><img src="assets/dilo/pill-polishing.png" width="388" height="117" loading="lazy" alt=""></div><h3 data-i="dp2.t">Let go</h3><p data-i="dp2.d">Each phrase is tidied while you're still talking.</p></div>
+      <div class="pill"><div class="pic"><img src="assets/dilo/pill-done.png" width="206" height="117" loading="lazy" alt=""></div><h3 data-i="dp3.t">Typed</h3><p data-i="dp3.d">Right where your cursor was.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="dfeatures">
+    <div class="head">
+      <div>
+        <span class="eyebrow rise" data-i="f.eyebrow">What it does</span>
+        <h2 class="rise"><span data-i="df.title1">It hears you,</span> <em data-i="df.title2" style="display:inline-block">and gets it.</em></h2>
+      </div>
+      <p class="lead rise" data-i="df.lead">Most dictation writes what it heard. Dilo writes what you meant, and does what you ask when you're talking to it.</p>
+    </div>
+    <div class="features">
+      <article class="feature rise"><span class="num">i.</span><h3 data-i="df1.t">Every app, one gesture</h3><p data-i="df1.d">Hold Ctrl + Win, talk, let go. Email, chat, documents, code: if you can type there, Dilo can. Or record a shortcut of your own.</p></article>
+      <article class="feature rise"><span class="num">ii.</span><h3 data-i="df2.t">Your voice stays home</h3><p data-i="df2.d">Dilo listens on your own PC. No account, no graphics card, and no internet once the voice is downloaded.</p></article>
+      <article class="feature rise"><span class="num">iii.</span><h3 data-i="df3.t">It reads the sentence</h3><p data-i="df3.d">Turn on AI clean-up and your own Claude or ChatGPT fixes misheard words from the sentence and the app you're in. It never rewrites what you said.</p></article>
+      <article class="feature rise"><span class="num">iv.</span><h3 data-i="df4.t">Voice commands</h3><p data-i="df4.d">"New paragraph." "Delete the last sentence." "Press enter." Dilo knows when you're talking to it and when you're writing.</p></article>
+      <article class="feature rise"><span class="num">v.</span><h3 data-i="df5.t">Rewrites on request</h3><p data-i="df5.d">With AI clean-up on, say "make it more formal", "turn it into a list" or "translate it to Spanish". One click undoes it.</p></article>
+      <article class="feature rise"><span class="num">vi.</span><h3 data-i="df6.t">Your words</h3><p data-i="df6.d">Names, brands and terms Dilo always spells right, even when they sound like something else.</p></article>
+      <article class="feature rise"><span class="num">vii.</span><h3 data-i="df7.t">It learns from you</h3><p data-i="df7.d">Change a word once and Dilo remembers. Next time it gets it right by itself.</p></article>
+      <article class="feature rise"><span class="num">viii.</span><h3 data-i="df8.t">Transcript</h3><p data-i="df8.d">Everything you've said, kept on your PC and folded out of the way. Archive it, delete it or save it to a file.</p></article>
+      <article class="feature rise"><span class="num">ix.</span><h3 data-i="df9.t">Small, and out of the way</h3><p data-i="df9.d">One slim pill at the edge of the screen while you talk, then it's gone. No windows over your work.</p></article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="dinstall">
+    <div class="head">
+      <div>
+        <span class="eyebrow rise" data-i="di.eyebrow">Install Dilo</span>
+        <h2 class="rise"><span data-i="di.title1">Talking</span> <em data-i="di.title2">in minutes.</em></h2>
+      </div>
+      <p class="lead rise" data-i="di.lead">No account and no subscription. Dilo sits by the clock and starts with Windows, ready when you hold the keys.</p>
+    </div>
+    <div class="steps rise">
+      <div class="step">
+        <span class="n">1</span>
+        <h3 data-i="s1.t">Download</h3>
+        <p data-i="ds1.d">Get the installer from the gold button. It's one file, Dilo-Setup.</p>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <h3 data-i="s2.t">Open it</h3>
+        <p data-i="qs2.d">Double-click the file. It installs for you alone, with no admin prompt.</p>
+        <div class="smartscreen">
+          <strong data-i="ss.t">If Windows says "Windows protected your PC"</strong>
+          <span data-i="dss.d">Click <span class="k">More info</span>, then <span class="k">Run anyway</span>. Dilo is new and not signed yet, so Windows doesn't recognize it. That's all it means.</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <h3 data-i="ds3.t">Pick a voice, then talk</h3>
+        <p data-i="ds3.d">Dilo Sharp is the most accurate (482 MB); Dilo Light is easier on older PCs (209 MB). It downloads once. Then hold Ctrl + Win and say hello.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block wrap" id="faq">
     <div class="head" style="grid-template-columns:1fr; text-align:center; justify-items:center">
       <div>
@@ -671,13 +779,14 @@ footer a:hover { color: var(--gold-light); }
       </div>
     </div>
     <div class="faq rise">
-      <details><summary data-i="q1.q">Are Noctera's apps free?</summary><p data-i="q1.a">Yes. Afina and QoreBit are free to download and use. QoreBit's work runs on your own AI plans (Claude, plus ChatGPT, Gemini, Grok or Muse if you add them), so it counts toward those plans' usage, just as if you used them yourself.</p></details>
+      <details><summary data-i="q1.q">Are Noctera's apps free?</summary><p data-i="q1.a">Yes. Afina, QoreBit and Dilo are free to download and use. QoreBit's work runs on your own AI plans (Claude, plus ChatGPT, Gemini, Grok or Muse if you add them), and so does Dilo's optional AI clean-up (Claude or ChatGPT), so both count toward those plans' usage, just as if you used them yourself.</p></details>
       <details><summary data-i="q2.q">Will Afina change things without asking?</summary><p data-i="q2.a">No. Afina shows what it found and why it matters, and changes something only when you press the button. Weekly tune-up, Game mode, Work mode and auto-save act on their own only once you turn them on.</p></details>
-      <details><summary data-i="q3.q">What if I don't like a change?</summary><p data-i="q3.a">In Afina, open Tune-up › History › Undo changes: every change is saved as a restore point first, and one click puts it back. In QoreBit, press Undo on the "What changed" card after any task, and every file goes back.</p></details>
+      <details><summary data-i="q3.q">What if I don't like a change?</summary><p data-i="q3.a">In Afina, open Tune-up › History › Undo changes: every change is saved as a restore point first, and one click puts it back. In QoreBit, press Undo on the "What changed" card after any task, and every file goes back. In Dilo, hold the talk key and say "scratch that" or "undo that".</p></details>
       <details><summary data-i="q7.q">What do I need for QoreBit?</summary><p data-i="q7.a">A Windows 10 or 11 PC and a paid Claude plan, such as Pro or Max. ChatGPT is optional: with a ChatGPT plan, its employees join the team. Gemini (Google), Grok (xAI) and Muse (Meta) can join too, even on their free versions.</p></details>
-      <details><summary data-i="q4.q">Do the apps send my data anywhere?</summary><p data-i="q4.a">Afina works on your PC. It goes online to check for a new version, and otherwise only when you ask it to: to send a suggestion, or for a feature you turned on. QoreBit sends your requests to the AIs on your team (Claude, ChatGPT, Gemini, Grok, Muse) through their own apps, the same as when you use them yourself; everything else stays on your PC unless you choose to keep your chats on every computer.</p></details>
+      <details><summary data-i="q8.q">What do I need for Dilo?</summary><p data-i="q8.a">A Windows 10 or 11 PC and a microphone. No graphics card and no account: the voice runs on any PC's processor, downloaded once. Dilo understands English for now. AI clean-up is optional and uses your own Claude or ChatGPT sign-in.</p></details>
+      <details><summary data-i="q4.q">Do the apps send my data anywhere?</summary><p data-i="q4.a">Afina works on your PC. It goes online to check for a new version, and otherwise only when you ask it to: to send a suggestion, or for a feature you turned on. QoreBit sends your requests to the AIs on your team (Claude, ChatGPT, Gemini, Grok, Muse) through their own apps, the same as when you use them yourself; everything else stays on your PC unless you choose to keep your chats on every computer. Dilo hears you on your own PC, and your voice never leaves it; only with AI clean-up on does the written text go to your own Claude or ChatGPT, with a little of what's around it if you allow that.</p></details>
       <details><summary data-i="q5.q">Which PCs does Afina work on?</summary><p data-i="q5.a">Windows 10 and Windows 11, desktops and laptops. It knows NVIDIA, AMD and Intel graphics, and the creative apps and games people use most.</p></details>
-      <details><summary data-i="q6.q">How do I uninstall them?</summary><p data-i="q6.a">Like any program: Windows Settings › Apps › Installed apps, then Noctera (that's Afina) or QoreBit, then Uninstall. For Afina, undo any changes you want back first, in Tune-up › History › Undo changes.</p></details>
+      <details><summary data-i="q6.q">How do I uninstall them?</summary><p data-i="q6.a">Like any program: Windows Settings › Apps › Installed apps, then Afina, QoreBit or Dilo, then Uninstall. For Afina, undo any changes you want back first, in Tune-up › History › Undo changes.</p></details>
     </div>
   </section>
 
@@ -687,6 +796,7 @@ footer a:hover { color: var(--gold-light); }
     <div class="cta rise">
       <a class="btn btn-gold" href="download/Noctera-Setup.exe" data-download download><svg><use href="#win"/></svg><span data-i="a.get">Download Afina</span></a>
       <a class="btn btn-gold" href="download/QoreBit-Setup.exe" data-qdownload download><svg><use href="#win"/></svg><span data-i="qb.get">Download QoreBit</span></a>
+      <a class="btn btn-gold" href="download/Dilo-Setup.exe" data-ddownload download><svg><use href="#win"/></svg><span data-i="d.get">Download Dilo</span></a>
     </div>
     <p class="meta rise"><span data-i="meta.free">Free</span> · <span data-i="meta.win">Windows 10 &amp; 11</span> · <span data-i="meta.by">By Noctera</span></p>
   </section>
@@ -698,6 +808,7 @@ footer a:hover { color: var(--gold-light); }
     <nav>
       <a href="#afina">Afina</a>
       <a href="#qorebit">QoreBit</a>
+      <a href="#dilo">Dilo</a>
       <a href="#faq" data-i="nav.faq">Questions</a>
     </nav>
     <span>© 2026 Noctera</span>
@@ -710,13 +821,13 @@ footer a:hover { color: var(--gold-light); }
     "nav.faq": "Preguntas",
     "hero.eyebrow": "Noctera · Herramientas finas para Windows 10 y 11",
     "hero.title1": "Herramientas con oficio,",
-    "hero.lead": "Noctera hace apps tranquilas y honestas para quienes crean y juegan. Afina pone a punto tu PC para tus juegos y tu trabajo. QoreBit te da todo un equipo de IA, con un gerente que reparte el trabajo. Las dos están hechas con el mismo cuidado: palabras sencillas, nada a tus espaldas y siempre una forma de volver atrás.",
+    "hero.lead": "Noctera hace apps tranquilas y honestas para quienes crean y juegan. Afina pone a punto tu PC para tus juegos y tu trabajo. QoreBit te da todo un equipo de IA, con un gerente que reparte el trabajo. Dilo escribe lo que dices, donde sea que estés escribiendo. Todas hechas con el mismo cuidado: palabras sencillas, nada a tus espaldas y siempre una forma de volver atrás.",
     "cta.see": "Ver qué hace",
     "meta.free": "Gratis", "meta.updates": "se actualiza solo", "meta.win": "Windows 10 y 11",
-    "p1.t": "Siempre una forma de volver", "p1.d": "Afina guarda antes un punto de restauración. QoreBit puede deshacer cada archivo.",
+    "p1.t": "Siempre una forma de volver", "p1.d": "Afina guarda antes un punto de restauración. QoreBit puede deshacer cada archivo. Dilo borra lo que escribió.",
     "p2.t": "Nada a tus espaldas", "p2.d": "Cada app de Noctera primero te explica, y actúa cuando tú lo dices.",
     "p3.t": "Honesto por diseño", "p3.d": "Sin anuncios, sin puntuaciones falsas, sin sustos.",
-    "p4.t": "Gratis y siempre al día", "p4.d": "Cada app se actualiza sola.",
+    "p4.t": "Gratis y siempre al día", "p4.d": "Las versiones nuevas llegan dentro de cada app.",
     "f.eyebrow": "Qué hace", "f.title1": "Todo,", "f.title2": "en su sitio.",
     "f.lead": "Una sola app tranquila para toda la máquina: la configuración, el espacio, la temperatura, los juegos y tus proyectos. Cada herramienta vive en el mundo al que pertenece y se explica antes de tocar nada.",
     "w.eyebrow": "Dos mundos", "w.title1": "Uno para jugar,", "w.title2": "otro para trabajar.",
@@ -761,12 +872,12 @@ footer a:hover { color: var(--gold-light); }
     "ss.d": "Haz clic en <span class=\"k\">Más información</span> y luego en <span class=\"k\">Ejecutar de todas formas</span>. Afina es nuevo y aún no está firmado, así que Windows no lo reconoce. Eso es todo.",
     "s3.t": "Deja que mire", "s3.d": "Afina se abre, revisa tu PC y te muestra lo que encontró. Nada cambia hasta que tú elijas.",
     "q.eyebrow": "Preguntas", "q.title1": "Preguntas", "q.title2": "y respuestas.",
-    "q1.q": "¿Las apps de Noctera son gratis?", "q1.a": "Sí. Afina y QoreBit se descargan y se usan gratis. El trabajo de QoreBit funciona con tus propios planes de IA (Claude, y ChatGPT, Gemini, Grok o Muse si los agregas), así que cuenta para el uso de esos planes, igual que si los usaras tú.",
+    "q1.q": "¿Las apps de Noctera son gratis?", "q1.a": "Sí. Afina, QoreBit y Dilo se descargan y se usan gratis. El trabajo de QoreBit funciona con tus propios planes de IA (Claude, y ChatGPT, Gemini, Grok o Muse si los agregas), y también la limpieza con IA de Dilo, que es opcional (Claude o ChatGPT), así que ambos cuentan para el uso de esos planes, igual que si los usaras tú.",
     "q2.q": "¿Afina cambia cosas sin preguntar?", "q2.a": "No. Afina te muestra lo que encontró y por qué importa, y solo cambia algo cuando pulsas el botón. El mantenimiento semanal, el Modo juego, el Modo trabajo y el autoguardado actúan solos únicamente si tú los activas.",
-    "q3.q": "¿Y si no me gusta un cambio?", "q3.a": "En Afina, abre Puesta a punto › Historial › Deshacer cambios: cada cambio se guarda antes como punto de restauración, y un clic lo deja como estaba. En QoreBit, pulsa Deshacer en la tarjeta \"Qué cambió\" después de cualquier tarea, y cada archivo vuelve atrás.",
-    "q4.q": "¿Las apps envían mis datos a algún sitio?", "q4.a": "Afina trabaja en tu PC. Se conecta para buscar una versión nueva y, por lo demás, solo cuando tú se lo pides: para enviar una sugerencia o para una función que activaste. QoreBit envía tus pedidos a las IA de tu equipo (Claude, ChatGPT, Gemini, Grok, Muse) a través de sus propias apps, igual que cuando las usas tú; todo lo demás se queda en tu PC, salvo que elijas tener tus chats en todas tus computadoras.",
+    "q3.q": "¿Y si no me gusta un cambio?", "q3.a": "En Afina, abre Puesta a punto › Historial › Deshacer cambios: cada cambio se guarda antes como punto de restauración, y un clic lo deja como estaba. En QoreBit, pulsa Deshacer en la tarjeta \"Qué cambió\" después de cualquier tarea, y cada archivo vuelve atrás. En Dilo, mantén la tecla de hablar y di \"scratch that\" o \"undo that\".",
+    "q4.q": "¿Las apps envían mis datos a algún sitio?", "q4.a": "Afina trabaja en tu PC. Se conecta para buscar una versión nueva y, por lo demás, solo cuando tú se lo pides: para enviar una sugerencia o para una función que activaste. QoreBit envía tus pedidos a las IA de tu equipo (Claude, ChatGPT, Gemini, Grok, Muse) a través de sus propias apps, igual que cuando las usas tú; todo lo demás se queda en tu PC, salvo que elijas tener tus chats en todas tus computadoras. Dilo te escucha en tu propia PC, y tu voz nunca sale de ella; solo con la limpieza con IA encendida va el texto escrito a tu propio Claude o ChatGPT, con un poco de lo que hay alrededor si lo permites.",
     "q5.q": "¿En qué PCs funciona Afina?", "q5.a": "Windows 10 y Windows 11, de escritorio y laptops. Reconoce las tarjetas gráficas NVIDIA, AMD e Intel, y las apps creativas y juegos más usados.",
-    "q6.q": "¿Cómo los desinstalo?", "q6.a": "Como cualquier programa: Configuración de Windows › Aplicaciones › Aplicaciones instaladas, luego Noctera (es Afina) o QoreBit, y Desinstalar. Para Afina, deshaz antes los cambios que quieras recuperar en Puesta a punto › Historial › Deshacer cambios.",
+    "q6.q": "¿Cómo los desinstalo?", "q6.a": "Como cualquier programa: Configuración de Windows › Aplicaciones › Aplicaciones instaladas, luego Afina, QoreBit o Dilo, y Desinstalar. Para Afina, deshaz antes los cambios que quieras recuperar en Puesta a punto › Historial › Deshacer cambios.",
     "z.title1": "Crea algo", "z.title2": "esta noche.",
     "alt.home": "El Vestíbulo de Afina: si la PC está lista para jugar, el último juego y las correcciones para juegos.",
     "alt.lobby": "El Vestíbulo, el inicio de la Arena: listo para jugar, el último juego y las correcciones para juegos.",
@@ -855,7 +966,53 @@ footer a:hover { color: var(--gold-light); }
     "m.nova": "Mantiene al equipo en marcha mientras Atlas descansa, y le devuelve el mando en cuanto vuelve.",
     "m.diana": "Ojo atento y diplomacia. Encuentra lo que a otros se les pasó, con la solución en la mano.",
     "m.vincent": "Directo y franco. Dice claramente qué está mal, y lo arregla.",
-    "m.catherine": "Mirada al futuro. Presenta las opciones, recomienda una y explica por qué."
+    "m.catherine": "Mirada al futuro. Presenta las opciones, recomienda una y explica por qué.",
+    "q8.q": "¿Qué necesito para Dilo?",
+    "q8.a": "Una PC con Windows 10 u 11 y un micrófono. Sin tarjeta gráfica y sin cuenta: la voz funciona en el procesador de cualquier PC y se descarga una sola vez. Por ahora Dilo entiende inglés. La limpieza con IA es opcional y usa tu propia sesión de Claude o ChatGPT.",
+    "d.get": "Descargar Dilo",
+    "d.kind": "Dictado · En todas las apps",
+    "d.tag": "Dilo, y queda escrito.",
+    "d.short": "Mantén dos teclas, habla y suelta. Tus palabras se escriben donde estés escribiendo, con las mal oídas corregidas. Tu voz nunca sale de tu PC.",
+    "d.more": "Conoce Dilo",
+    "alt.dilo": "Dilo: la píldora muestra tus palabras mientras las dices, sobre la ventana de Dilo.",
+    "df1.t": "Todas las apps, un gesto",
+    "df1.d": "Mantén Ctrl + Win, habla y suelta. Correo, chat, documentos, código: si ahí se puede escribir, Dilo puede. O graba tu propio atajo.",
+    "df2.t": "Tu voz se queda en casa",
+    "df2.d": "Dilo escucha en tu propia PC. Sin cuenta, sin tarjeta gráfica y sin internet una vez descargada la voz.",
+    "df3.t": "Entiende la frase",
+    "df3.d": "Enciende la limpieza con IA y tu propio Claude o ChatGPT corrige las palabras mal oídas según la frase y la app en la que estás. Nunca reescribe lo que dijiste.",
+    "df4.t": "Comandos de voz",
+    "df4.d": "\"New paragraph.\" \"Delete the last sentence.\" \"Press enter.\" Dilo sabe cuándo le hablas a él y cuándo estás escribiendo.",
+    "df5.t": "Reescribe si se lo pides",
+    "df5.d": "Con la limpieza con IA, di \"make it more formal\", \"turn it into a list\" o \"translate it to Spanish\". Un clic lo deshace.",
+    "df6.t": "Tus palabras",
+    "df6.d": "Nombres, marcas y términos que Dilo siempre escribe bien, aunque suenen a otra cosa.",
+    "df7.t": "Aprende de ti",
+    "df7.d": "Cambia una palabra una vez y Dilo la recuerda. La próxima la escribe bien por su cuenta.",
+    "df8.t": "Transcripción",
+    "df8.d": "Todo lo que has dicho, guardado en tu PC y plegado para no estorbar. Archívalo, bórralo o guárdalo en un archivo.",
+    "df9.t": "Pequeño y sin estorbar",
+    "df9.d": "Una píldora fina en el borde de la pantalla mientras hablas, y luego desaparece. Sin ventanas sobre tu trabajo.",
+    "dp1.t": "Habla",
+    "dp1.d": "Tus palabras aparecen mientras las dices.",
+    "dp2.t": "Suelta",
+    "dp2.d": "Cada frase se pule mientras sigues hablando.",
+    "dp3.t": "Escrito",
+    "dp3.d": "Justo donde estaba tu cursor.",
+    "d.eyebrow": "Dictado · En todas las apps · Windows 10 y 11",
+    "d.lead": "Mantén Ctrl + Win, habla y suelta. Dilo escribe tus palabras donde sea que estés escribiendo, con sus comas y mayúsculas. Se llama como se usa: dilo, y ya está.",
+    "d.lang": "entiende inglés, por ahora",
+    "df.title1": "Te oye,",
+    "df.title2": "y te entiende.",
+    "df.lead": "La mayoría de los dictados escriben lo que oyeron. Dilo escribe lo que quisiste decir, y hace lo que le pides cuando le hablas a él.",
+    "di.eyebrow": "Instalar Dilo",
+    "di.title1": "Hablando",
+    "di.title2": "en minutos.",
+    "di.lead": "Sin cuenta y sin suscripción. Dilo se queda junto al reloj y se inicia con Windows, listo cuando mantienes las teclas.",
+    "ds1.d": "Descarga el instalador con el botón dorado. Es un solo archivo, Dilo-Setup.",
+    "dss.d": "Haz clic en <span class=\"k\">Más información</span> y luego en <span class=\"k\">Ejecutar de todas formas</span>. Dilo es nuevo y aún no está firmado, así que Windows no lo reconoce. Eso es todo.",
+    "ds3.t": "Elige una voz y habla",
+    "ds3.d": "Dilo Sharp es la más precisa (482 MB); Dilo Light es más ligera para PCs antiguas (209 MB). Se descarga una sola vez. Luego mantén Ctrl + Win y saluda."
   };
 
   // Each picture comes in English and Spanish: assets/<name>.webp and assets/<name>-es.webp.
@@ -879,7 +1036,7 @@ footer a:hover { color: var(--gold-light); }
     document.querySelectorAll("[data-img]").forEach(img => img.src = pic(img.dataset.img));
     const current = tabs.find(t => t.getAttribute("aria-selected") === "true");
     if (current) shot.src = pic("shots/" + current.dataset.shot);
-    document.title = l === "es" ? "Noctera · Afina y QoreBit" : "Noctera · Afina and QoreBit";
+    document.title = l === "es" ? "Noctera · Afina, QoreBit y Dilo" : "Noctera · Afina, QoreBit and Dilo";
     try { localStorage.setItem("noctera-lang", l); } catch (e) {}
     showVersion();
   }
@@ -919,6 +1076,10 @@ footer a:hover { color: var(--gold-light); }
     const v = lang === "es" ? "versión " : "version ";
     document.getElementById("ver").textContent = v + release.version;
     document.getElementById("size").textContent = release.mb + " MB";
+    if (release.dilo) {
+      document.getElementById("dver").textContent = v + release.dilo.version;
+      document.getElementById("dsize").textContent = " · " + release.dilo.mb + " MB";
+    }
     if (release.qorebit) {
       document.getElementById("qver").textContent = v + release.qorebit.version;
       document.getElementById("qsize").textContent = " · " + release.qorebit.mb + " MB";
