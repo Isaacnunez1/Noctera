@@ -185,7 +185,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # The site in site/ goes to the gh-pages branch, which GitHub Pages serves.
-          # Its download buttons point at download/Noctera-Setup.exe, download/QoreBit-Setup.exe and download/Dilo-Setup.exe, replaced with the newest installer on every push.
+          # Its download buttons point at download/Noctera-Setup.exe, download/QoreBit-Setup.exe, download/Dilo-Setup.exe and download/Leve-Setup.exe, replaced with the newest installer on every push.
           $out = Join-Path $env:RUNNER_TEMP "pages"
           Copy-Item site $out -Recurse
           # The installer and its version go up with the page, so downloads come from the site's own address.
@@ -195,9 +195,9 @@ jobs:
           Copy-Item $setup (Join-Path $out "download/Noctera-Setup.exe")
           $mb = [math]::Round((Get-Item $setup).Length / 1MB)
           $info = @{ version = $env:VERSION; mb = $mb }
-          # QoreBit and Dilo by Noctera: each newest installer comes from the app's own releases and sits beside Afina's.
+          # QoreBit, Dilo and Leve by Noctera: each newest installer comes from the app's own releases and sits beside Afina's.
           # If that fails, the copy already on the site stays, so the button never points at nothing.
-          foreach ($app in @(@{ name = 'QoreBit'; repo = 'Isaacnunez1/multi-agent-platform' }, @{ name = 'Dilo'; repo = 'Isaacnunez1/Dilo' })) {
+          foreach ($app in @(@{ name = 'QoreBit'; repo = 'Isaacnunez1/multi-agent-platform' }, @{ name = 'Dilo'; repo = 'Isaacnunez1/Dilo' }, @{ name = 'Leve'; repo = 'Isaacnunez1/Video-Compressor' })) {
             $name = $app.name; $key = $name.ToLower()
             $dir = Join-Path $env:RUNNER_TEMP "site-$key"
             $exe = Join-Path $out "download/$name-Setup.exe"

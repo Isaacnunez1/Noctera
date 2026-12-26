@@ -1,6 +1,6 @@
 name: Refresh the site
 
-# Once a day: if QoreBit or Dilo has a newer version, noctera.net's download buttons get it.
+# Once a day: if QoreBit, Dilo or Leve has a newer version, noctera.net's download buttons get it.
 on:
   schedule:
     - cron: '23 10 * * *'   # 10:23 UTC, early morning in the Americas
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Put the newest QoreBit and Dilo installers on the site
+      - name: Put the newest QoreBit, Dilo and Leve installers on the site
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./build/refresh-site.sh

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts the newest QoreBit and Dilo installers on noctera.net, between Afina releases.
+# Puts the newest QoreBit, Dilo and Leve installers on noctera.net, between Afina releases.
 # Changes only those installers and version.json on the gh-pages branch; the page and Afina's installer stay as published.
 # Usage: refresh-site.sh [--dry-run]   (needs gh, jq and push access to origin)
 set -euo pipefail
@@ -32,7 +32,7 @@ refresh() { # name repo
   changed+=("$name $version")
 }
 
-for app in "QoreBit Isaacnunez1/multi-agent-platform" "Dilo Isaacnunez1/Dilo"; do
+for app in "QoreBit Isaacnunez1/multi-agent-platform" "Dilo Isaacnunez1/Dilo" "Leve Isaacnunez1/Video-Compressor"; do
   # shellcheck disable=SC2086
   refresh $app || { echo "::error::${app%% *} was not refreshed; the site keeps the one it has."; failed=1; }
 done
